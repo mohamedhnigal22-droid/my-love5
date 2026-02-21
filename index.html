@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أغلى إنسانة</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0116; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        #login-screen { text-align: center; z-index: 10; }
+        input[type="text"] { padding: 12px; border-radius: 25px; border: 2px solid #ff4d6d; background: rgba(255, 255, 255, 0.1); color: white; text-align: center; outline: none; margin-bottom: 15px; }
+        button { padding: 10px 30px; border-radius: 25px; border: none; background-color: #ff4d6d; color: white; cursor: pointer; font-weight: bold; }
+        #main-content { display: none; width: 100%; height: 100vh; overflow-y: auto; text-align: center; padding: 20px; }
+        .card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; margin: 20px auto; max-width: 350px; border: 1px solid rgba(255, 77, 109, 0.3); }
+        .timer-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+        .timer-box { background: #ff4d6d; padding: 10px 5px; border-radius: 10px; }
+        .timer-box span { display: block; font-size: 1.2rem; font-weight: bold; }
+        .photo-placeholder { width: 100%; height: 250px; background: #222; border-radius: 15px; margin-bottom: 15px; background-image: url('https://image2url.com/r2/default/images/1771713622814-0ab39853-df1b-4d88-bb7f-2f94012bd63c.png'); background-size: cover; }
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; top: -20px; animation: fall linear forwards; z-index: 1; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen">
+        <h2 style="color: #ff4d6d;">أدخل كلمة السر ❤️</h2>
+        <input type="text" id="passInput" placeholder="اكتب اول يوم عرفنا بعض فيه هنا...">
+        <br>
+        <button onclick="checkPassword()">فتح</button>
+    </div>
+
+    <div id="main-content">
+        <div class="card">
+            <h1 style="color: #ff4d6d;">بحبك يا Basma ❤️</h1>
+            <p>لو تطلبي مني عنيه.. لو تطلبي عمري كمان</p>
+        </div>
+
+        <div class="card">
+            <h3>بداية عمري معاكي</h3>
+            <div id="date-display">2019-02-28</div>
+            <div class="timer-container">
+                <div class="timer-box"><span id="years">0</span>سنة</div>
+                <div class="timer-box"><span id="months">0</span>شهر</div>
+                <div class="timer-box"><span id="days">0</span>يوم</div>
+                <div class="timer-box"><span id="hours">0</span>ساعة</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="photo-placeholder"></div>
+            <p>انتي أجمل صدفة في حياتي</p>
+        </div>
+
+        <p style="padding-bottom: 50px;">تم الصنع بكل حب ❤️</p>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            // التحقق من الباسورد الخاص بك
+            if(pass.toLowerCase() === "2822019") { 
+                const music = document.getElementById('background-music');
+                music.play().catch(e => console.log("Audio play deferred"));
+
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startTimer();
+                createHearts();
+            } else {
+                alert("كلمة السر خاطئة! جرب 'اول يوم عرفنا بعض فيه'");
+            }
+        }
+
+        function startTimer() {
+            // تاريخ البداية الخاص بك
+            const startDate = new Date("2019-02-28T00:00:00"); 
+
+            setInterval(() => {
+                const now = new Date();
+                const diff = now - startDate;
+
+                const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+                const months = Math.floor((diff % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24 * 30));
+                const days = Math.floor((diff % (1000 * 60 * 60 * 24 * 30)) / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                document.getElementById('years').innerText = years;
+                document.getElementById('months').innerText = months;
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+            }, 1000);
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
